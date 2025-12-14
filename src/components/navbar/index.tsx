@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { Container } from '../container';
 import { Logo } from '../logo';
 import Link from 'next/link';
-import { motion } from 'motion/react';
+import { motion, useMotionValueEvent, useScroll } from 'motion/react';
 
 export const Navbar = () => {
   const navItems = [
@@ -31,11 +31,34 @@ export const Navbar = () => {
   ];
 
   const [hovered, setHovered] = useState<number | null>(null);
+  const { scrollY } = useScroll();
+
+  const [scrolled, setScrolled] = useState<boolean>(false);
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    console.log('sY', latest);
+    if (latest > 80) {
+      setScrolled(true);
+    } else {
+      setScrolled(false);
+    }
+  });
 
   return (
     <Container>
-      <nav className="flex items-center justify-between px-4 py-4">
-        <Logo classname="ml-10" />
+      <motion.nav
+        animate={{
+          boxShadow: scrolled ? 'var(--shadow-acternity)' : 'none',
+          width: scrolled ? '80%' : '100%',
+          y: scrolled ? 10 : 0,
+        }}
+        transition={{
+          duration: 0.3,
+          ease: 'easeInOut',
+        }}
+        className="fixed inset-x-0 top-0 mx-auto flex max-w-[1200px] items-center justify-between rounded-lg px-4 py-2 backdrop-blur-3xl"
+      >
+        <Logo />
         <div className="flex items-center">
           {navItems.map((link, index) => (
             <Link
@@ -48,7 +71,7 @@ export const Navbar = () => {
               {hovered === index && (
                 <motion.span
                   layoutId="hovered-span"
-                  className="absolute inset-0 h-full w-full rounded-md bg-neutral-100"
+                  className="absolute inset-0 h-full w-full rounded-md bg-neutral-500"
                 />
               )}
 
@@ -56,7 +79,7 @@ export const Navbar = () => {
             </Link>
           ))}
         </div>
-      </nav>
+      </motion.nav>
     </Container>
   );
 };
