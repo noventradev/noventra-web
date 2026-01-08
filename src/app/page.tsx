@@ -3,6 +3,7 @@
 import { Container } from '@/components/container';
 import { CTA } from '@/components/cta';
 import { Button } from '@/components/ui/button';
+import { ChevronRightArrow } from '@/illustrations/icons';
 import { Blogs } from '@/sections/home/blogs';
 import { Experience } from '@/sections/home/experience';
 import { Portfolio } from '@/sections/home/portfolio';
@@ -41,7 +42,10 @@ export default function Home() {
             We may be new, but our approach isn&apos;t naive. Noventra stands for disciplined
             development, guided by enduring engineering principles.
           </p>
-          <Button btntext="Explore more" classname="px-4 py-2 mt-6" />
+          <Button classname="px-4 py-2 mt-6 flex items-center justify-center gap-2">
+            Explore more
+            <ChevronRightArrow className="size-4" />
+          </Button>
         </div>
         <div className="">
           <p className="text-secondary text-4xl">Micro Interactions here</p>

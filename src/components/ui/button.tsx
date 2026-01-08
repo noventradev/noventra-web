@@ -1,7 +1,13 @@
 import { cn } from '@/lib/utils';
 import React from 'react';
 
-export const Button = ({ classname, btntext }: { classname?: string; btntext: string }) => {
+export const Button = ({
+  classname,
+  children,
+}: {
+  classname?: string;
+  children: React.ReactNode;
+}) => {
   return (
     <button
       className={cn(
@@ -9,7 +15,7 @@ export const Button = ({ classname, btntext }: { classname?: string; btntext: st
         classname
       )}
     >
-      {btntext}
+      {children}
     </button>
   );
 };

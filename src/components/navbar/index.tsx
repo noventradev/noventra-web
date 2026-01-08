@@ -36,7 +36,7 @@ export const Navbar = () => {
   const [scrolled, setScrolled] = useState<boolean>(false);
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
-    console.log('sY', latest);
+    // console.log('sY', latest);
     if (latest > 80) {
       setScrolled(true);
     } else {
@@ -56,7 +56,7 @@ export const Navbar = () => {
           duration: 0.3,
           ease: 'easeInOut',
         }}
-        className="fixed inset-x-0 top-0 mx-auto flex max-w-[1200px] items-center justify-between rounded-lg px-4 py-2 backdrop-blur-3xl"
+        className="fixed inset-x-0 top-0 z-50 mx-auto flex max-w-[1200px] items-center justify-between rounded-lg px-4 py-2 backdrop-blur-3xl"
       >
         <Logo />
         <div className="flex items-center">
@@ -71,7 +71,7 @@ export const Navbar = () => {
               {hovered === index && (
                 <motion.span
                   layoutId="hovered-span"
-                  className="absolute inset-0 h-full w-full rounded-md bg-neutral-500"
+                  className="absolute inset-0 h-full w-full rounded-md bg-neutral-200"
                 />
               )}
 
