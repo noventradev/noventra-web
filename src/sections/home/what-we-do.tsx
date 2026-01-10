@@ -5,7 +5,7 @@ import { Diamond, FigmaSVG, InProgress, UserModification } from '@/illustrations
 
 export const WhatWeDo = () => {
   return (
-    <section className="px-12 py-12">
+    <section className="px-12">
       <div className="flex flex-col gap-4">
         <div className="my-10 flex flex-col gap-6">
           <SectionHeading
@@ -131,7 +131,7 @@ export const SkeletonTwo = () => {
             } as React.CSSProperties
           }
         >
-          <h3 className="text-sm font-medium">On Track</h3>
+          <h3 className="my-2 text-sm font-medium">At Risk</h3>
         </div>
         <div
           className="absolute inset-0 z-10 transform-[skewY(-4deg)_rotateX(-14deg)_rotateY(20deg)_translateZ(var(--z))_translateX(var(--x))_translateY(var(--y))] rounded-3xl bg-neutral-400 p-4 shadow-md transition-[transform,background] duration-320 ease-[cubic-bezier(.25,.46,.45,.94)] transform-3d"
@@ -143,7 +143,7 @@ export const SkeletonTwo = () => {
             } as React.CSSProperties
           }
         >
-          <h3 className="text-sm font-medium">Off Track</h3>
+          <h3 className="my-2 text-sm font-medium">Off Track</h3>
         </div>
       </div>
     </div>

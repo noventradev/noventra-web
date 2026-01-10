@@ -11,7 +11,7 @@ export const Button = ({
   return (
     <button
       className={cn(
-        'cursor-pointer rounded-md bg-violet-500 text-white transition-all duration-300 hover:translate-x-1',
+        'cursor-pointer rounded-md bg-violet-500 px-4 py-2 text-white transition-all duration-300 hover:translate-x-1',
         classname
       )}
     >

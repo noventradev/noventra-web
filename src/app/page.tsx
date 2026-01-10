@@ -42,7 +42,7 @@ export default function Home() {
             We may be new, but our approach isn&apos;t naive. Noventra stands for disciplined
             development, guided by enduring engineering principles.
           </p>
-          <Button classname="px-4 py-2 mt-6 flex items-center justify-center gap-2">
+          <Button classname="mt-6 flex items-center justify-center gap-2">
             Explore more
             <ChevronRightArrow className="size-4" />
           </Button>
